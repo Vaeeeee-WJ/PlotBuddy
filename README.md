@@ -1,10 +1,86 @@
+<div align="center">
+
+# PlotBuddy
+
+**为论文插图生成局部细节放大图**
+
+在原图上框选关注区域，自动生成与原图对齐、等比放大、可带编号标注的放大子图，并导出为可直接排版的 PNG。
+
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-PlotBuddy-2ea44f?logo=githubpages&logoColor=fff)](https://vaeeeee-wj.github.io/PlotBuddy/)
+[![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=fff)](web/frontend/)
+[![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=fff)](web/)
+
+[在线体验](https://vaeeeee-wj.github.io/PlotBuddy/)
+· [Web 版](#web-版)
+· [桌面版](#桌面版)
+
+</div>
+
+## 简介
+
+论文插图往往需要同时呈现「整体」与「局部」：一张全幅图，加上若干放大后的细节子图。手工在排版软件中裁切、对齐、编号既繁琐，也难以在多张图之间保持一致。PlotBuddy 将这一流程收敛为三步：**框选区域 → 调整参数 → 导出 PNG**。
+
+本项目提供两种形态：
+
+- **Web 版（PlotBuddy）**：基于 Vue 3 的浏览器应用。所有图片处理均在浏览器本地完成，不上传服务器；打开网页即可使用，支持实时预览、批量处理与高分辨率导出。
+- **桌面版（PlotCubby）**：基于 Python / Tkinter 的单文件工具，适合对同一文件夹下的大量同尺寸图片进行批量处理。
+
+## Web 版
+
+### 在线使用
+
+打开 <https://vaeeeee-wj.github.io/PlotBuddy/>，拖入或选择 PNG / JPG / WebP 图片即可开始，无需安装任何软件。
 
 
-# PlotCubby - 图像区域放大工具
+## 项目结构
 
-**PlotCubby** 是一个简单的论文绘图工具，专门用于创建图像区域的放大视图。它允许用户在图像上选择特定区域，并生成这些区域的放大视图，非常适合用于 **科学论文**、**技术文档**、**演示文稿** 等需要突出显示图像细节的场景。
+```
+PlotBuddy/
+├── plotcubby.py                 # 桌面版 PlotCubby（Python / Tkinter / OpenCV）
+├── image/                       # README 示例图
+├── web/                         # Web 版
+│   ├── manage.py
+│   ├── backend/                 # Django：配置、URL、SPA 托管
+│   ├── presets/                 # 预设模板 CRUD 接口（仅 JSON，不存图片）
+│   ├── scripts/                 # 端到端测试与校验脚本
+│   └── frontend/                # Vue 3 + Vite
+│       └── src/
+│           ├── lib/             # 纯函数：几何、布局、效果图模型、标注、导出、图片加载
+│           ├── composables/     # 编辑器状态、撤销 / 重做
+│           ├── components/      # ImageStage、PreviewCanvas、ZoomInspector、ParamPanel、DropZone
+│           ├── styles/          # 设计变量与样式
+│           └── tests/           # 测试环境与整体用例
+└── .github/workflows/pages.yml  # GitHub Pages 自动发布
+```
 
----
+
+### 本地运行
+
+环境要求：Python 3.10+（Django 5.2）、Node.js 18+（Vite 5）。建议在虚拟环境中安装 Python 依赖。
+
+```bash
+# 1. 安装依赖并初始化数据库
+cd web
+pip install -r requirements.txt
+python manage.py migrate
+
+# 2. 构建前端
+cd frontend
+npm install
+npm run build                 # 输出到 frontend/dist，由 Django 托管
+
+# 3. 启动服务
+cd ..
+python manage.py runserver    # http://127.0.0.1:8000
+```
+
+前端热更新开发：在 `web/frontend` 下执行 `npm run dev`（<http://127.0.0.1:5173>，`/api` 请求代理到 8000 端口）。
+
+更详细的模块说明、拼接规则与导出实现见 [web/README.md](web/README.md)。
+
+## 桌面版 
+
 
 ## ✨ 功能特点
 
@@ -126,7 +202,3 @@ A: 确保图片尺寸一致，且仅包含图像文件。
 
 **Q: 如何改变放大比例？**
 A: 程序会根据图像尺寸和区域自动调整缩放比例。
-
----
-
-
