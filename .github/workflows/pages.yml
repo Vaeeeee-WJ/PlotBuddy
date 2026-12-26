@@ -1,0 +1,58 @@
+# 把 PlotBuddy Web 前端（web/frontend）发布到 GitHub Pages。
+# 首次使用：仓库 Settings → Pages → Build and deployment → Source 选「GitHub Actions」，
+# 然后到 Actions 页重新运行一次本工作流。
+name: GitHub Pages
+
+on:
+  push:
+    branches: [web]
+  workflow_dispatch:
+
+# deploy-pages 需要 OIDC id-token 与 Pages 写权限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只发布最新一次提交
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web/frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm test
+
+      # 项目站点位于 https://<用户名>.github.io/PlotBuddy/ 子路径下，资源必须用相对路径引用；
+      # 本地 Django 与 EdgeOne 的构建仍按 vite.config.js 的 base（'/'）进行
+      - run: npm run build -- --base=./
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
