@@ -1,0 +1,95 @@
+/* ==========================================================================
+   PlotBuddy design tokens
+   界面用无彩度的冷灰，让四个固定的区域颜色（红/蓝/绿/橙）成为页面上
+   唯一的高饱和色 —— 它们承载语义，不应被装饰色淹没。
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* 中性色 */
+  --bg: #edeff2;
+  --surface: #ffffff;
+  --surface-2: #f5f6f8;
+  --ink: #1b1f24;
+  --ink-2: #59636f;
+  --ink-3: #8d96a1;
+  --line: #d9dde3;
+  --line-strong: #b8bfc8;
+
+  /* 交互色（低调，非品牌强调色） */
+  --accent: #1b1f24;
+  --accent-ink: #ffffff;
+  --focus: #1e88e5;
+  --danger: #c62828;
+
+  /* 固定区域色板 —— 不可随主题改变，导出插图中会原样出现 */
+  --region-1: #e53935;
+  --region-2: #1e88e5;
+  --region-3: #43a047;
+  --region-4: #fb8c00;
+
+  /* 字体：Spectral（衬线，标识与展示）+ IBM Plex Sans（界面与数字），
+     都由 @fontsource 本地打包，不依赖运行时的 Google Fonts。 */
+  --font-display: 'Spectral', 'Songti SC', 'Noto Serif CJK SC', serif;
+  --font-ui: 'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+
+  /* 字号阶梯（1.2 比例） */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+
+  --lh-tight: 1.2;
+  --lh-body: 1.5;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-lg: 6px;
+
+  --shadow-drop: 0 12px 32px rgba(20, 23, 27, 0.18);
+  --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus);
+
+  --panel-w: 340px;
+  --header-h: 52px;
+  --status-h: 36px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #14171b;
+  --surface: #1c2026;
+  --surface-2: #232830;
+  --ink: #e7e9ec;
+  --ink-2: #a3acb7;
+  --ink-3: #6f7883;
+  --line: #2c323a;
+  --line-strong: #3f4751;
+
+  --accent: #e7e9ec;
+  --accent-ink: #14171b;
+  --focus: #64b5f6;
+  --danger: #ef9a9a;
+
+  --shadow-drop: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion: 0ms;
+  }
+}
